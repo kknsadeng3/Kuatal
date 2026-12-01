@@ -1,68 +1,18 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kuatal - Keungan Digital | KKN 41 UNPAND</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-</head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f35"><title>Kuatal — Buku Kas Organisasi</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script></head>
 <body>
-  <header class="header">
-    <div class="brand">
-      <div class="logo">KT</div>
-      <div><h2>Kuatal - Keungan Digital</h2><small>KKN 41 UNPAND</small></div>
-    </div>
-    <button id="logout" class="hide">Keluar</button>
-  </header>
-  <main class="container">
-    <section id="setup" class="panel hide">
-      <h2>Konfigurasi Supabase</h2>
-      <p>Koneksi Supabase belum dikonfigurasi. Periksa pengaturan pada app.js.</p>
-    </section>
-    <section id="auth" class="panel">
-      <div class="auth-tabs">
-        <button data-tab="login">Masuk</button>
-        <button data-tab="signup">Daftar</button>
-      </div>
-      <form id="login">
-        <label>Email</label><input id="le" type="email" required />
-        <label>Password</label><input id="lp" type="password" required />
-        <button class="primary">Masuk</button>
-      </form>
-      <form id="signup" class="hide">
-        <label>Nama</label><input id="sn" required />
-        <label>Email</label><input id="se" type="email" required />
-        <label>Password</label><input id="sp" type="password" minlength="10" required />
-        <button class="primary">Daftar</button>
-      </form>
-      <p id="authmsg" class="message"></p>
-    </section>
-    <section id="createorg" class="panel hide">
-      <h2>Buat organisasi</h2>
-      <p>Masukkan nama organisasi, kelompok, atau unit kegiatan.</p>
-      <form id="orgform"><label>Nama organisasi</label><input id="orgname" required /><button class="primary">Buat Organisasi</button></form>
-      <p id="ormsg" class="message"></p>
-    </section>
-    <section id="app" class="hide">
-      <div class="sidebar">
-        <nav>
-          <button data-view="dashboard">Overview</button>
-          <button data-view="accounts">Daftar Akun</button>
-          <button data-view="journals">Jurnal</button>
-          <button data-view="ledger">Buku Besar</button>
-          <button data-view="trialbalance">Neraca Saldo</button>
-        </nav>
-      </div>
-      <div class="content">
-        <section class="view" id="view-dashboard"><h2 id="orgtitle">Overview</h2><div id="stats" class="stats"></div></section>
-        <section class="view hide" id="view-accounts"><h2>Bagan Akun</h2><form id="coaform"><label>Kode</label><input id="code" required /><label>Nama akun</label><input id="name" required /><label>Jenis akun</label><select id="type"><option value="asset">Asset</option><option value="liability">Utang</option><option value="equity">Ekuitas</option><option value="revenue">Pendapatan</option><option value="expense">Beban</option></select><button>Tambah Akun</button></form><div id="accountsList"></div></section>
-        <section class="view hide" id="view-journals"><h2>Entri Jurnal</h2><form id="journalform"><label>Tanggal</label><input id="date" type="date" required /><label>Referensi</label><input id="ref" required /><label>Kategori / keterangan</label><input id="memo" required /><div id="lines"><div class="jline"><select class="lineaccount"></select><input class="debit" type="number" placeholder="Debit" min="0" step="1" /><input class="credit" type="number" placeholder="Kredit" min="0" step="0.01" /></div></div><div class="journal-actions"><button id="addline" type="button">+ Tambah Baris</button><button class="primary">Simpan Jurnal</button></div></form><p id="jmsg" class="message"></p></section>
-        <section class="view hide" id="view-ledger"><h2>Buku Besar</h2><label>Pilih Akun</label><select id="ledgerAccount"></select><div id="ledgerTable"></div></section>
-        <section class="view hide" id="view-trialbalance"><h2>Neraca Saldo</h2><div id="trialTable"></div></section>
-      </div>
-    </section>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">K</span><span><b>Kuatal</b><small>Buku Kas Organisasi</small></span></a><div class="top-actions"><span id="user-label" class="user-label"></span><button id="logout" class="btn btn-quiet hidden">Keluar</button></div></header>
+<main class="page">
+<section id="auth-screen" class="auth-layout"><div class="intro"><span class="eyebrow">KEUANGAN ORGANISASI, LEBIH TERTATA</span><h1>Catat dengan mudah.<br><em>Pertanggungjawabkan</em> dengan jelas.</h1><p>Kelola kas masuk dan keluar, simpan bukti transaksi, dan periksa setiap persetujuan dalam satu tempat.</p><div class="trust-points"><span>✓ Riwayat transaksi</span><span>✓ Persetujuan pengeluaran</span><span>✓ Laporan siap unduh</span></div></div>
+<div class="auth-card"><div class="tabs"><button class="tab active" data-auth="login">Masuk</button><button class="tab" data-auth="signup">Daftar</button></div>
+<form id="login-form" class="form-stack"><h2>Selamat datang</h2><p class="muted">Masuk untuk membuka buku kas organisasi.</p><label>Email<input id="login-email" type="email" autocomplete="email" required placeholder="nama@email.com"></label><label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="btn btn-primary" type="submit">Masuk</button></form>
+<form id="signup-form" class="form-stack hidden"><h2>Buat akun Kuatal</h2><p class="muted">Gunakan email aktif untuk akun pengelola.</p><label>Nama lengkap<input id="signup-name" required placeholder="Nama lengkap"></label><label>Email<input id="signup-email" type="email" required placeholder="nama@email.com"></label><label>Password<input id="signup-password" type="password" minlength="8" required placeholder="Minimal 8 karakter"></label><button class="btn btn-primary" type="submit">Daftar</button></form><p id="auth-message" class="notice" role="status"></p></div></section>
+<section id="org-screen" class="narrow-card hidden"><div class="section-icon">⌂</div><h2>Buat buku kas organisasi</h2><p class="muted">Masukkan nama organisasi, komunitas, RT/RW, kelompok, atau lembaga yang akan mengelola keuangan.</p><form id="org-form" class="form-stack"><label>Nama organisasi<input id="org-name" required minlength="2" placeholder="Contoh: Karang Taruna Maju Bersama"></label><button class="btn btn-primary">Buat organisasi</button></form><p id="org-message" class="notice"></p></section>
+<section id="app-screen" class="hidden"><div class="workspace-head"><div><span class="eyebrow">RUANG KERJA ORGANISASI</span><h1 id="org-title">Buku Kas</h1><p id="role-label" class="muted"></p></div><span class="period-pill">● Data tersimpan online</span></div>
+<nav class="nav-tabs" aria-label="Navigasi utama"><button class="nav-tab active" data-page="overview">Ringkasan</button><button class="nav-tab" data-page="transactions">Transaksi</button><button class="nav-tab" data-page="approval">Persetujuan <span id="pending-count" class="count">0</span></button><button class="nav-tab" data-page="reports">Laporan</button><button class="nav-tab" data-page="audit">Riwayat audit</button></nav>
+<section id="page-overview" class="app-page"><div class="summary-grid"><article class="summary-card balance-card"><span>Saldo disetujui</span><strong id="stat-balance">Rp0</strong><small>Kas masuk − kas keluar</small></article><article class="summary-card"><span>Total pemasukan</span><strong id="stat-income">Rp0</strong><small>Transaksi yang disetujui</small></article><article class="summary-card"><span>Total pengeluaran</span><strong id="stat-expense">Rp0</strong><small>Transaksi yang disetujui</small></article><article class="summary-card"><span>Menunggu persetujuan</span><strong id="stat-pending">0</strong><small>Perlu diperiksa pengurus</small></article></div><div class="panel"><div class="panel-head"><div><h2>Transaksi terbaru</h2><p class="muted">Aktivitas kas organisasi terbaru.</p></div><button class="btn btn-outline" data-go="transactions">Lihat semua</button></div><div id="recent-list" class="table-wrap"></div></div></section>
+<section id="page-transactions" class="app-page hidden"><div class="panel"><div class="panel-head"><div><h2>Catat transaksi</h2><p class="muted">Setiap transaksi baru berstatus menunggu persetujuan.</p></div></div><form id="transaction-form" class="transaction-form"><label>Jenis transaksi<select id="tx-type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label><label>Tanggal<input id="tx-date" type="date" required></label><label>Nominal (Rp)<input id="tx-amount" type="number" min="1" step="1" required placeholder="Contoh: 150000"></label><label>Kategori<select id="tx-category"><option>Iuran anggota</option><option>Donasi</option><option>Bantuan</option><option>Kegiatan</option><option>Konsumsi</option><option>Transportasi</option><option>Perlengkapan</option><option>Operasional</option><option>Lainnya</option></select></label><label class="full">Keterangan<input id="tx-description" required maxlength="250" placeholder="Jelaskan tujuan atau sumber transaksi"></label><label class="full">Bukti transaksi <span class="optional">— opsional, JPG/PNG/PDF maks. 5 MB</span><input id="tx-proof" type="file" accept="image/jpeg,image/png,application/pdf"></label><div class="full form-footer"><p class="muted">Transaksi akan tercatat sebagai <b>Menunggu</b> sampai diperiksa pengurus.</p><button class="btn btn-primary" type="submit">Simpan transaksi</button></div></form><p id="tx-message" class="notice"></p></div><div class="panel"><div class="panel-head"><div><h2>Daftar transaksi</h2><p class="muted">Semua pemasukan dan pengeluaran organisasi.</p></div><select id="tx-filter" class="filter-select"><option value="all">Semua status</option><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select></div><div id="transaction-list" class="table-wrap"></div></div></section>
+<section id="page-approval" class="app-page hidden"><div class="panel"><div class="panel-head"><div><h2>Pemeriksaan transaksi</h2><p class="muted">Periksa keterangan dan bukti sebelum menyetujui.</p></div></div><div id="approval-list" class="table-wrap"></div></div></section>
+<section id="page-reports" class="app-page hidden"><div class="panel"><div class="panel-head"><div><h2>Laporan kas</h2><p class="muted">Laporan hanya menghitung transaksi yang sudah disetujui.</p></div><button id="export-csv" class="btn btn-primary">Unduh CSV</button></div><div class="report-filters"><label>Dari tanggal<input id="report-from" type="date"></label><label>Sampai tanggal<input id="report-to" type="date"></label><button id="apply-report" class="btn btn-outline">Terapkan</button></div><div id="report-summary" class="report-summary"></div><div id="report-list" class="table-wrap"></div></div></section>
+<section id="page-audit" class="app-page hidden"><div class="panel"><div class="panel-head"><div><h2>Riwayat audit</h2><p class="muted">Catatan otomatis atas pembuatan dan perubahan status transaksi.</p></div></div><div id="audit-list" class="table-wrap"></div></div></section><footer class="app-footer">Kuatal · Catatan keuangan organisasi yang tertib dan transparan.</footer></section>
+<div id="global-message" class="global-message hidden" role="status"></div></main><script src="app.js"></script></body></html>
