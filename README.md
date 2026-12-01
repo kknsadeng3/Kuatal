@@ -16,10 +16,9 @@ Aplikasi web sederhana untuk pencatatan keuangan organisasi masyarakat.
 ## Menyiapkan database Supabase
 1. Buka Supabase project Kuatal dan masuk ke SQL Editor.
 2. Jalankan `supabase/schema.sql` jika database masih kosong.
-3. Jalankan `supabase/migrations/20261202_atomic_journal.sql` jika belum pernah dijalankan.
-4. Jalankan `supabase/migrations/20261202_cashbook_rebuild.sql`.
-5. Pastikan Authentication aktif. Konfirmasi email dapat dinonaktifkan sementara hanya untuk pengujian.
-6. Tambahkan URL GitHub Pages Kuatal pada Authentication > URL Configuration sebagai Site URL dan Redirect URL.
+3. Jalankan `supabase/migrations/20261202_cashbook_rebuild.sql`.
+4. Pastikan Authentication aktif. Konfirmasi email dapat dinonaktifkan sementara hanya untuk pengujian.
+5. Tambahkan URL GitHub Pages Kuatal pada Authentication > URL Configuration sebagai Site URL dan Redirect URL.
 
 ## GitHub Pages
 Repository memakai branch `main` dan `index.html` di root. Buka Settings > Pages, pilih Deploy from a branch, branch `main`, folder `/(root)`.
