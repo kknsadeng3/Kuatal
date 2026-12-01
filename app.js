@@ -1,7 +1,7 @@
 // Kuatal - Keungan Digital | KKN 41 UNPAND
 // Masukkan Supabase Project URL dan anon/publishable key di bawah.
-const SUPABASE_URL = "GANTI_DENGAN_PROJECT_URL";
-const SUPABASE_ANON_KEY = "GANTI_DENGAN_ANON_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://qvnnvbmhewxmwjveofqq.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_zDBjMo7V2z2esNkn0eOIiA_y6lIktqg";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("GANTI_") && !SUPABASE_ANON_KEY.includes("GANTI_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
