@@ -12,7 +12,15 @@ function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 async function init(){
  if(!configured){$("setup").classList.remove("hide");$("auth").classList.add("hide");return}
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ $("login").classList.toggle("hide",b.dataset.tab!=="login");$("signup").classList.toggle("hide",b.dataset.tab!=="signup");});
- $("login").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("le").value,password:$("lp").value});if(error)return msg("authmsg",error.message);user=data.user;await loadOrg()};
+ $("login").onsubmit=async e=>{
+  e.preventDefault();
+  const {data,error}=await db.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value});
+  if(error){
+   if(error.code==="email_not_confirmed")return msg("authmsg","Email belum dikonfirmasi. Buka email dari Supabase dan klik tautan konfirmasi terlebih dahulu.");
+   return msg("authmsg","Gagal masuk: "+error.message);
+  }
+  user=data.user;await loadOrg();
+ };
  $("signup").onsubmit=async e=>{
   e.preventDefault();
   const email=$("se").value.trim();
