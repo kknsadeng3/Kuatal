@@ -89,3 +89,16 @@ $$;
 
 revoke all on function public.post_kuatal_journal(uuid,date,text,text,jsonb) from public;
 grant execute on function public.post_kuatal_journal(uuid,date,text,text,jsonb) to authenticated;
+
+-- Batasi pemanggilan fungsi SECURITY DEFINER hanya untuk pengguna login.
+revoke execute on function public.create_kuatal_organization(text) from public, anon;
+grant execute on function public.create_kuatal_organization(text) to authenticated;
+
+revoke execute on function public.is_org_member(uuid) from public, anon;
+grant execute on function public.is_org_member(uuid) to authenticated;
+
+revoke execute on function public.has_org_role(uuid,text[]) from public, anon;
+grant execute on function public.has_org_role(uuid,text[]) to authenticated;
+
+revoke execute on function public.post_kuatal_journal(uuid,date,text,text,jsonb) from public, anon;
+grant execute on function public.post_kuatal_journal(uuid,date,text,text,jsonb) to authenticated;
