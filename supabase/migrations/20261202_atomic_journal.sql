@@ -81,7 +81,7 @@ begin
     (item->>'account_id')::uuid,
     coalesce((item->>'debit')::numeric, 0),
     coalesce((item->>'credit')::numeric, 0)
-  from jsonb_array_elements(p_lines) as item;
+  from jsonb_array_elements(p_lines) as x(item);
 
   return v_entry_id;
 end;
