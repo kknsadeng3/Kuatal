@@ -13,7 +13,28 @@ async function init(){
  if(!configured){$("setup").classList.remove("hide");$("auth").classList.add("hide");return}
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ $("login").classList.toggle("hide",b.dataset.tab!=="login");$("signup").classList.toggle("hide",b.dataset.tab!=="signup");});
  $("login").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.auth.signInWithPassword({email:$("le").value,password:$("lp").value});if(error)return msg("authmsg",error.message);user=data.user;await loadOrg()};
- $("signup").onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signUp({email:$("se").value,password:$("sp").value,options:{data:{full_name:$("sn").value}}});msg("authmsg",error?error.message:"Akun dibuat. Konfirmasi email jika diminta, lalu masuk.",!!error)};
+ $("signup").onsubmit=async e=>{
+  e.preventDefault();
+  const email=$("se").value.trim();
+  const password=$("sp").value;
+  const fullName=$("sn").value.trim();
+  const redirectTo=window.location.origin+window.location.pathname;
+  const {data,error}=await db.auth.signUp({
+   email,password,
+   options:{
+    data:{full_name:fullName},
+    emailRedirectTo:redirectTo
+   }
+  });
+  if(error)return msg("authmsg","Pendaftaran gagal: "+error.message);
+  if(data.session){
+   user=data.user;
+   msg("authmsg","Pendaftaran berhasil. Membuka akun...",false);
+   await loadOrg();
+  }else{
+   msg("authmsg","Akun berhasil dibuat. Buka email konfirmasi, lalu klik tautan konfirmasi. Pastikan tautan kembali ke halaman Kuatal. Jika email tidak masuk, periksa folder Spam.",false);
+  }
+ };
  $("orgform").onsubmit=async e=>{e.preventDefault();const {error}=await db.rpc("create_kuatal_organization",{organization_name:$("orgname").value});if(error)return msg("ormsg",error.message);await loadOrg()};
  $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
  document.querySelectorAll("nav button[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
