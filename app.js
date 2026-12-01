@@ -45,15 +45,28 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function accountOptions(){return accounts.map(a=>'<option value="'+a.id+'">'+esc(a.code+" - "+a.name)+'</option>').join("")}
 function addLine(){const d=document.createElement("div");d.className="jline";d.innerHTML='<select class="lineaccount">'+accountOptions()+'</select><input class="debit" type="number" min="0" step="1" placeholder="Debit"><input class="credit" type="number" min="0" step="1" placeholder="Kredit"><button type="button" class="remove">Hapus</button>';d.querySelector(".remove").onclick=()=>d.remove();$("lines").append(d)}
 async function saveJournal(e){
- e.preventDefault();const rows=[...document.querySelectorAll(".jline")].map(r=>({account_id:r.querySelector(".lineaccount").value,debit:Number(r.querySelector(".debit").value||0),credit:Number(r.querySelector(".credit").value||0)})).filter(x=>x.debit||x.credit);
- const d=rows.reduce((s,x)=>s+x.debit,0),c=rows.reduce((s,x)=>s+x.credit,0);
- if(rows.length<2||d!==c||!d)return msg("jmsg","Jurnal harus memiliki minimal dua baris dan total debit sama dengan kredit.");
- const {data:head,error}=await db.from("journal_entries").insert({organization_id:org.id,entry_date:$("date").value,reference:$("ref").value,memo:$("memo").value,created_by:user.id}).select().single();
+ e.preventDefault();
+ const rows=[...document.querySelectorAll(".jline")].map(r=>({
+  account_id:r.querySelector(".lineaccount").value,
+  debit:Number(r.querySelector(".debit").value||0),
+  credit:Number(r.querySelector(".credit").value||0)
+ })).filter(x=>x.debit||x.credit);
+ const debit=rows.reduce((s,x)=>s+x.debit,0);
+ const credit=rows.reduce((s,x)=>s+x.credit,0);
+ if(rows.length<2||debit<=0||debit!==credit)
+  return msg("jmsg","Jurnal harus memiliki minimal dua baris dan total debit sama dengan kredit.");
+ const {error}=await db.rpc("post_kuatal_journal",{
+  p_organization_id:org.id,
+  p_entry_date:$("date").value,
+  p_reference:$("ref").value,
+  p_memo:$("memo").value,
+  p_lines:rows
+ });
  if(error)return msg("jmsg",error.message);
- const payload=rows.map(x=>({...x,journal_entry_id:head.id}));
- const {error:le}=await db.from("journal_lines").insert(payload);
- if(le){await db.from("journal_entries").delete().eq("id",head.id);return msg("jmsg",le.message)}
- msg("jmsg","Jurnal berhasil disimpan.",false);e.target.reset();$("lines").innerHTML='<div class="jline"><select class="lineaccount">'+accountOptions()+'</select><input class="debit" type="number" placeholder="Debit" min="0"><input class="credit" type="number" placeholder="Kredit" min="0"></div>';await refresh();
+ msg("jmsg","Jurnal berhasil disimpan.",false);
+ e.target.reset();
+ $("lines").innerHTML='<div class="jline"><select class="lineaccount">'+accountOptions()+'</select><input class="debit" type="number" placeholder="Debit" min="0" step="1"><input class="credit" type="number" placeholder="Kredit" min="0" step="1"></div>';
+ await refresh();
 }
 function balances(){const m=new Map(accounts.map(a=>[a.id,{a,d:0,c:0}]));lines.forEach(l=>{const x=m.get(l.account_id);if(x){x.d+=Number(l.debit);x.c+=Number(l.credit)}});return [...m.values()]}
 function renderTrial(){const rows=balances();$("trialTable").innerHTML='<table><thead><tr><th>Kode</th><th>Akun</th><th>Debit</th><th>Kredit</th></tr></thead><tbody>'+rows.map(x=>{let b=x.a.normal_balance==="debit"?x.d-x.c:x.c-x.d;return '<tr><td>'+esc(x.a.code)+'</td><td>'+esc(x.a.name)+'</td><td>'+money(Math.max(0,x.a.normal_balance==="debit"?b:-b))+'</td><td>'+money(Math.max(0,x.a.normal_balance==="credit"?b:-b))+'</td></tr>'}).join("")+'</tbody></table>'}
