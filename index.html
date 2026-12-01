@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuatal - Keungan Digital | KKN 41 UNPAND</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">KT</div>
+      <div><h2>Kuatal - Keungan Digital</h2><small>KKN 41 UNPAND</small></div>
+    </div>
+    <button id="logout" class="hide">Keluar</button>
+  </header>
+  <main class="container">
+    <section id="setup" class="panel hide">
+      <h2>Konfigurasi Supabase</h2>
+      <p>Isi URL and key Supabase pada `app.js` untuk memulai.</p>
+    </section>
+    <section id="auth" class="panel">
+      <div class="auth-tabs">
+        <button data-tab="login">Masuk</button>
+        <button data-tab="signup">Daftar</button>
+      </div>
+      <form id="login">
+        <label>Email</label><input id="le" type="email" required />
+        <label>Password</label><input id="lp" type="password" required />
+        <button class="primary">Masuk</button>
+      </form>
+      <form id="signup" class="hide">
+        <label>Nama</label><input id="sn" required />
+        <label>Email</label><input id="se" type="email" required />
+        <label>Password</label><input id="sp" type="password" minlength="10" required />
+        <button class="primary">Daftar</button>
+      </form>
+      <p id="authmsg" class="message"></p>
+    </section>
+    <section id="createorg" class="panel hide">
+      <h2>Buat organisasi</h2>
+      <p>Namai organisasi atau gerun / unit kegiatan.</p>
+      <form id="orgform"><label>Nama organisasi</label><input id="orgname" required /><button class="primary">Buat Organisasi</button></form>
+      <p id="ormsg" class="message"></p>
+    </section>
+    <section id="app" class="hide">
+      <div class="sidebar">
+        <nav>
+          <button data-view="dashboard">Overview</button>
+          <button data-view="accounts">Daftar Akun</button>
+          <button data-view="journals">Jurnal</button>
+          <button data-view="ledger">Buku Besar</button>
+          <button data-view="trialbalance">Neraca Saldo</button>
+        </nav>
+      </div>
+      <div class="content">
+        <section class="view" id="view-dashboard"><h2 id="orgtitle">Overview</h2><div id="stats" class="stats"></div></section>
+        <section class="view hide" id="view-accounts"><h2>Bagan Akun</h2><form id="coaform"><label>Kode</label><input id="code" required /><label>Nama akun</label><input id="name" required /><label>Jenis akun</label><select id="type"><option value="asset">Asset</option><option value="liability">Utang</option><option value="equity">Ekuitas</option><option value="revenue">Pendapatan</option><option value="expense">Beban</option></select><button>Tambah Akun</button></form><div id="accountsList"></div></section>
+        <section class="view hide" id="view-journals"><h2>Entri Jurnal</h2><form id="journalform"><label>Tanggal</label><input id="date" type="date" required /><label>Referensi</label><input id="ref" required /><label>Kategori / keterangan</label><input id="memo" required /><div id="lines"><div class="jline"><select class="lineaccount"></select><input class="debit" type="number" placeholder="Debit" min="0" step="0.01" /><input class="credit" type="number" plceholder="Kredit" min="0" step="0.01" /></div></div><div class="journal-actions"><button id="addline" type="button">+Line</button><button class="primary">Simpan Jurnal</button></div></form><p id="jmsg" class="message"></p></section>
+        <section class="view hide" id="view-ledger"><h2>Buku Besar</h2><label>Pilih Akun</label><select id="ledgerAccount"></select><div id="ledgerTable"></div></section>
+        <section class="view hide" id="view-trialbalance"><h2>Neraca Saldo</h2><div id="trialTable"></div></section>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
