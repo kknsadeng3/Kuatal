@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,7 +18,7 @@
   <main class="container">
     <section id="setup" class="panel hide">
       <h2>Konfigurasi Supabase</h2>
-      <p>Isi URL and key Supabase pada `app.js` untuk memulai.</p>
+      <p>Koneksi Supabase belum dikonfigurasi. Periksa pengaturan pada app.js.</p>
     </section>
     <section id="auth" class="panel">
       <div class="auth-tabs">
@@ -40,7 +40,7 @@
     </section>
     <section id="createorg" class="panel hide">
       <h2>Buat organisasi</h2>
-      <p>Namai organisasi atau gerun / unit kegiatan.</p>
+      <p>Masukkan nama organisasi, kelompok, atau unit kegiatan.</p>
       <form id="orgform"><label>Nama organisasi</label><input id="orgname" required /><button class="primary">Buat Organisasi</button></form>
       <p id="ormsg" class="message"></p>
     </section>
@@ -57,7 +57,7 @@
       <div class="content">
         <section class="view" id="view-dashboard"><h2 id="orgtitle">Overview</h2><div id="stats" class="stats"></div></section>
         <section class="view hide" id="view-accounts"><h2>Bagan Akun</h2><form id="coaform"><label>Kode</label><input id="code" required /><label>Nama akun</label><input id="name" required /><label>Jenis akun</label><select id="type"><option value="asset">Asset</option><option value="liability">Utang</option><option value="equity">Ekuitas</option><option value="revenue">Pendapatan</option><option value="expense">Beban</option></select><button>Tambah Akun</button></form><div id="accountsList"></div></section>
-        <section class="view hide" id="view-journals"><h2>Entri Jurnal</h2><form id="journalform"><label>Tanggal</label><input id="date" type="date" required /><label>Referensi</label><input id="ref" required /><label>Kategori / keterangan</label><input id="memo" required /><div id="lines"><div class="jline"><select class="lineaccount"></select><input class="debit" type="number" placeholder="Debit" min="0" step="0.01" /><input class="credit" type="number" plceholder="Kredit" min="0" step="0.01" /></div></div><div class="journal-actions"><button id="addline" type="button">+Line</button><button class="primary">Simpan Jurnal</button></div></form><p id="jmsg" class="message"></p></section>
+        <section class="view hide" id="view-journals"><h2>Entri Jurnal</h2><form id="journalform"><label>Tanggal</label><input id="date" type="date" required /><label>Referensi</label><input id="ref" required /><label>Kategori / keterangan</label><input id="memo" required /><div id="lines"><div class="jline"><select class="lineaccount"></select><input class="debit" type="number" placeholder="Debit" min="0" step="1" /><input class="credit" type="number" placeholder="Kredit" min="0" step="0.01" /></div></div><div class="journal-actions"><button id="addline" type="button">+ Tambah Baris</button><button class="primary">Simpan Jurnal</button></div></form><p id="jmsg" class="message"></p></section>
         <section class="view hide" id="view-ledger"><h2>Buku Besar</h2><label>Pilih Akun</label><select id="ledgerAccount"></select><div id="ledgerTable"></div></section>
         <section class="view hide" id="view-trialbalance"><h2>Neraca Saldo</h2><div id="trialTable"></div></section>
       </div>
